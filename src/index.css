@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Borel&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #e8e8e8;
+  --color-card: #f8f9fd;
+  --color-text: #1e1e1e;
+  --color-primary: #AA755B;
+  --font-primary: 'DM Sans', sans-serif;
+  --font-logo: 'Borel', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply font-primary antialiased;
+  }
+}
+/* ---------- Pizarra de Nosotros ---------- */
+
+/* Corcho: textura con ruido + motas. "local" hace que la textura se deslice con las fotos */
+.corcho {
+  background-color: #c39566;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.33 0 0 0 0 0.19 0 0 0 0 0.07 0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 30% 40%, rgba(255, 228, 185, 0.35) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 70% 20%, rgba(92, 52, 20, 0.35) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 50% 80%, rgba(120, 70, 30, 0.25) 0 2px, transparent 3px);
+  background-size: 220px 220px, 9px 9px, 13px 13px, 23px 23px;
+  background-attachment: local;
+  box-shadow:
+    inset 0 3px 10px rgba(40, 20, 5, 0.55),
+    inset 0 0 2px rgba(40, 20, 5, 0.6);
+}
+
+/* Marco de madera: vetas finas sobre un degradé cálido */
+.marco-madera {
+  background-color: #845330;
+  background-image:
+    repeating-linear-gradient(88deg,
+      rgba(55, 28, 10, 0.22) 0 2px,
+      transparent 2px 7px,
+      rgba(255, 220, 170, 0.1) 7px 9px,
+      transparent 9px 16px),
+    repeating-linear-gradient(2deg,
+      rgba(55, 28, 10, 0.12) 0 1px,
+      transparent 1px 5px),
+    linear-gradient(180deg, #a46c3f 0%, #7b4a27 55%, #94603a 100%);
+  box-shadow:
+    0 20px 30px -14px rgba(74, 45, 35, 0.6),
+    inset 0 1px 0 rgba(255, 230, 190, 0.4),
+    inset 0 -2px 0 rgba(40, 20, 5, 0.45);
+}
+
+/* Foto instantánea: borde blanco con el margen de abajo más ancho */
+.polaroid {
+  background: linear-gradient(170deg, #fffdf8, #f1ece1);
+  /* En % para que el borde se achique junto con la foto */
+  padding: 6% 6% 24%;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.15),
+    2px 8px 14px -4px rgba(40, 20, 5, 0.55);
+}
+
+.polaroid img {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+/* Chinche */
+.pin {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  translate: -50% 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #ff9a8a 0%, #e0402c 35%, #9e1f12 100%);
+  box-shadow:
+    2px 4px 4px rgba(0, 0, 0, 0.4),
+    inset -1px -2px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Sin menú de "guardar imagen" ni selección de texto al mantener apretada una foto */
+.polaroid {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
